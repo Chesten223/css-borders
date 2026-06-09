@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://css-borders.pages.dev/sitemap.xml

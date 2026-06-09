@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Border &amp; Shadow Generator — Free Online Tool</title>
+<meta name="description" content="Free online CSS border, box-shadow and outline generator. Live preview, presets, multiple shadows, copy CSS code instantly.">
+<meta property="og:title" content="CSS Border &amp; Shadow Generator — Free Online Tool">
+<meta property="og:description" content="Free online CSS border, box-shadow and outline generator with live preview, presets and one-click copy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://css-borders.pages.dev">
+<meta property="og:image" content="https://css-borders.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSS Border & Shadow Generator">
+<meta name="twitter:description" content="Free CSS border/shadow/outline generator with live preview and presets.">
+<link rel="canonical" href="https://css-borders.pages.dev">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Border & Shadow Generator","url":"https://css-borders.pages.dev","description":"Free online CSS border, box-shadow and outline generator with live preview.","applicationCategory":"DeveloperApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--accent:#58a6ff;--accent2:#1f6feb;--radius:8px}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{border-bottom:1px solid var(--border);padding:16px 0}
+header .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-size:1.25rem;font-weight:700;color:var(--text)}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:16px;font-size:.875rem}
+nav a{color:var(--text2);transition:color .2s}
+nav a:hover{color:var(--text);text-decoration:none}
+
+/* Hero */
+.hero{text-align:center;padding:48px 0 32px}
+.hero h1{font-size:2rem;font-weight:800;margin-bottom:8px}
+.hero p{color:var(--text2);font-size:1.05rem;max-width:600px;margin:0 auto}
+
+/* Main layout */
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px 0 48px}
+@media(max-width:860px){.main-grid{grid-template-columns:1fr}}
+
+/* Preview */
+.preview-area{display:flex;align-items:center;justify-content:center;min-height:400px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);position:relative}
+.preview-box{width:200px;height:200px;background:#1e2530;transition:all .15s ease}
+
+/* Controls */
+.controls{display:flex;flex-direction:column;gap:16px}
+.ctrl-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.ctrl-section h3{font-size:.9rem;font-weight:600;margin-bottom:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+.ctrl-row{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.ctrl-row label{font-size:.8rem;color:var(--text2);min-width:70px}
+.ctrl-row input[type=range]{flex:1;min-width:80px;accent-color:var(--accent)}
+.ctrl-row input[type=color]{width:36px;height:28px;border:1px solid var(--border);border-radius:4px;background:var(--surface2);cursor:pointer;padding:1px}
+.ctrl-row select,.ctrl-row input[type=number]{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:4px 8px;font-size:.8rem}
+.ctrl-row select{min-width:100px}
+.ctrl-row input[type=number]{width:70px}
+.val{font-size:.75rem;color:var(--text2);min-width:36px;text-align:right}
+.radius-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.radius-grid .ctrl-row{margin-bottom:0}
+
+/* Shadow list */
+.shadow-item{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:8px}
+.shadow-item .ctrl-row{margin-bottom:6px}
+.shadow-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.shadow-header span{font-size:.78rem;font-weight:600;color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:4px;font-size:.8rem;cursor:pointer;border:1px solid var(--border);background:var(--surface2);color:var(--text);transition:all .15s}
+.btn:hover{background:var(--border)}
+.btn-accent{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn-accent:hover{background:var(--accent)}
+.btn-sm{padding:3px 8px;font-size:.72rem}
+.btn-danger{color:#f85149;border-color:#f8514944}
+.btn-danger:hover{background:#f8514922}
+
+/* Toggle */
+.toggle{position:relative;display:inline-block;width:36px;height:20px}
+.toggle input{opacity:0;width:0;height:0}
+.toggle .slider{position:absolute;inset:0;background:var(--surface2);border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:.2s}
+.toggle .slider::before{content:'';position:absolute;width:14px;height:14px;left:2px;bottom:2px;background:var(--text2);border-radius:50%;transition:.2s}
+.toggle input:checked+.slider{background:var(--accent2);border-color:var(--accent2)}
+.toggle input:checked+.slider::before{transform:translateX(16px);background:#fff}
+
+/* Code output */
+.code-section{margin-bottom:48px}
+.code-section h2{font-size:1.3rem;margin-bottom:16px}
+.code-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:relative}
+.code-box pre{font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.82rem;color:#79c0ff;white-space:pre-wrap;word-break:break-all}
+.code-box .btn{position:absolute;top:10px;right:10px}
+
+/* Presets */
+.presets-section{margin-bottom:48px}
+.presets-section h2{font-size:1.3rem;margin-bottom:16px;text-align:center}
+.presets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.preset-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:border-color .2s}
+.preset-card:hover{border-color:var(--accent)}
+.preset-card .preview{width:60px;height:60px;margin:0 auto 10px;background:#1e2530;border-radius:8px}
+.preset-card .name{font-size:.82rem;font-weight:600}
+
+/* Features */
+.features{margin-bottom:48px}
+.features h2{font-size:1.3rem;margin-bottom:20px;text-align:center}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.feature{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.feature h3{font-size:1rem;margin-bottom:6px;color:var(--accent)}
+.feature p{font-size:.85rem;color:var(--text2)}
+
+/* FAQ */
+.faq{margin-bottom:48px}
+.faq h2{font-size:1.3rem;margin-bottom:20px;text-align:center}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 16px;cursor:pointer;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center}
+.faq-q::after{content:'+';color:var(--text2);font-size:1.1rem;transition:transform .2s}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-a{padding:0 16px;max-height:0;overflow:hidden;transition:all .25s ease;color:var(--text2);font-size:.85rem;line-height:1.7}
+.faq-item.open .faq-a{padding:0 16px 14px;max-height:300px}
+
+/* Email widget */
+.email-widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:48px}
+.email-widget h2{font-size:1.2rem;margin-bottom:8px}
+.email-widget p{color:var(--text2);font-size:.9rem;margin-bottom:16px}
+.email-form{display:flex;gap:8px;max-width:400px;margin:0 auto}
+.email-form input[type=email]{flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:8px 12px;font-size:.85rem}
+.email-form button{padding:8px 16px;background:var(--accent2);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:.85rem;white-space:nowrap}
+.email-form button:hover{background:var(--accent)}
+
+/* Cross links */
+.cross-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cross-links a{font-size:.85rem;color:var(--text2)}
+.cross-links a:hover{color:var(--accent)}
+
+/* Footer */
+footer{text-align:center;padding:24px 0;color:var(--text2);font-size:.8rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+  <div class="logo">CSS <span>Border</span> &amp; Shadow</div>
+  <nav>
+    <a href="#generator">Generator</a>
+    <a href="#presets">Presets</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+  <h1>CSS Border &amp; Shadow Generator</h1>
+  <p>Design beautiful borders, shadows and outlines with real-time preview. Copy production-ready CSS instantly.</p>
+</div>
+</section>
+
+<div class="container">
+<section id="generator" class="main-grid">
+  <div class="preview-area">
+    <div class="preview-box" id="preview"></div>
+  </div>
+  <div class="controls">
+    <!-- Border -->
+    <div class="ctrl-section">
+      <h3>Border</h3>
+      <div class="ctrl-row"><label>Width</label><input type="range" min="0" max="20" value="2" id="bWidth"><span class="val" id="bWidthV">2px</span></div>
+      <div class="ctrl-row"><label>Style</label><select id="bStyle"><option>solid</option><option>dashed</option><option>dotted</option><option>double</option><option>groove</option></select></div>
+      <div class="ctrl-row"><label>Color</label><input type="color" id="bColor" value="#30363d"></div>
+      <div class="radius-grid">
+        <div class="ctrl-row"><label>TL</label><input type="range" min="0" max="100" value="8" id="rTL"><span class="val" id="rTLV">8px</span></div>
+        <div class="ctrl-row"><label>TR</label><input type="range" min="0" max="100" value="8" id="rTR"><span class="val" id="rTRV">8px</span></div>
+        <div class="ctrl-row"><label>BL</label><input type="range" min="0" max="100" value="8" id="rBL"><span class="val" id="rBLV">8px</span></div>
+        <div class="ctrl-row"><label>BR</label><input type="range" min="0" max="100" value="8" id="rBR"><span class="val" id="rBRV">8px</span></div>
+      </div>
+    </div>
+    <!-- Box Shadows -->
+    <div class="ctrl-section">
+      <h3>Box Shadow</h3>
+      <div id="shadowList"></div>
+      <button class="btn btn-accent btn-sm" onclick="addShadow()">+ Add Shadow</button>
+    </div>
+    <!-- Outline -->
+    <div class="ctrl-section">
+      <h3>Outline</h3>
+      <div class="ctrl-row"><label>Width</label><input type="range" min="0" max="20" value="0" id="oWidth"><span class="val" id="oWidthV">0px</span></div>
+      <div class="ctrl-row"><label>Style</label><select id="oStyle"><option>solid</option><option>dashed</option><option>dotted</option><option>double</option><option>groove</option></select></div>
+      <div class="ctrl-row"><label>Color</label><input type="color" id="oColor" value="#58a6ff"></div>
+      <div class="ctrl-row"><label>Offset</label><input type="range" min="0" max="20" value="0" id="oOffset"><span class="val" id="oOffsetV">0px</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Code output -->
+<section class="code-section">
+  <h2>Generated CSS</h2>
+  <div class="code-box">
+    <button class="btn btn-sm" id="copyBtn" onclick="copyCSS()">Copy</button>
+    <pre id="codeOutput"></pre>
+  </div>
+</section>
+
+<!-- Presets -->
+<section id="presets" class="presets-section">
+  <h2>Popular Presets</h2>
+  <div class="presets-grid" id="presetsGrid"></div>
+</section>
+
+<!-- Features -->
+<section id="features" class="features">
+  <h2>Why Use This Generator?</h2>
+  <div class="features-grid">
+    <div class="feature"><h3>Live Preview</h3><p>See every change instantly reflected on the preview box — no guessing, no page reloads.</p></div>
+    <div class="feature"><h3>Multiple Shadows</h3><p>Add unlimited box-shadow layers with individual offsets, blur, spread, color and inset control.</p></div>
+    <div class="feature"><h3>10 Designer Presets</h3><p>One-click neumorphism, glassmorphism, material design, flat and more — professional styles in seconds.</p></div>
+    <div class="feature"><h3>Copy &amp; Paste Ready</h3><p>Generated CSS is clean, production-ready and works everywhere — just copy and drop into your stylesheet.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><div class="faq-q">What CSS properties does this generator cover?</div><div class="faq-a">It covers border (width, style, color), border-radius (per corner), box-shadow (multiple shadows with inset support), and outline (width, style, color, offset). All values are editable with live preview.</div></div>
+  <div class="faq-item"><div class="faq-q">Can I use multiple box-shadows at once?</div><div class="faq-a">Yes. Click "Add Shadow" to stack multiple shadow layers. Each shadow has its own offset, blur, spread, color and inset toggle. Remove any shadow with the trash button.</div></div>
+  <div class="faq-item"><div class="faq-q">Is this tool free to use?</div><div class="faq-a">Absolutely. This is a free, open tool with no sign-up required. Use it as much as you want for personal or commercial projects.</div></div>
+</section>
+
+<!-- Email widget -->
+<section class="email-widget">
+  <h2>Get CSS Tips in Your Inbox</h2>
+  <p>Subscribe for weekly CSS tricks, new presets, and front-end design patterns.</p>
+  <form class="email-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+    <input type="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- Cross links -->
+<div class="cross-links">
+  <a href="https://css-borders.pages.dev">CSS Borders</a>
+  <a href="https://css-shadow.pages.dev">CSS Shadows</a>
+  <a href="https://css-gradient.pages.dev">CSS Gradients</a>
+  <a href="https://css-flex.pages.dev">CSS Flexbox</a>
+  <a href="https://css-grid.pages.dev">CSS Grid</a>
+</div>
+</div>
+
+<footer>
+<div class="container">&copy; 2026 CSS Border &amp; Shadow Generator. Free tool for developers and designers.</div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let shadows=[{ox:0,oy:4,blur:12,spread:0,color:'#000000',inset:false}];
+
+function addShadow(){shadows.push({ox:0,oy:0,blur:0,spread:0,color:'#000000',inset:false});renderShadows();update()}
+function removeShadow(i){if(shadows.length>1){shadows.splice(i,1);renderShadows();update()}}
+
+function renderShadows(){
+  const el=$('shadowList');
+  el.innerHTML=shadows.map((s,i)=>`
+    <div class="shadow-item">
+      <div class="shadow-header"><span>Shadow ${i+1}</span><button class="btn btn-sm btn-danger" onclick="removeShadow(${i})">Remove</button></div>
+      <div class="ctrl-row"><label>X</label><input type="range" min="-50" max="50" value="${s.ox}" oninput="shadows[${i}].ox=+this.value;update()"><span class="val">${s.ox}px</span></div>
+      <div class="ctrl-row"><label>Y</label><input type="range" min="-50" max="50" value="${s.oy}" oninput="shadows[${i}].oy=+this.value;update()"><span class="val">${s.oy}px</span></div>
+      <div class="ctrl-row"><label>Blur</label><input type="range" min="0" max="100" value="${s.blur}" oninput="shadows[${i}].blur=+this.value;update()"><span class="val">${s.blur}px</span></div>
+      <div class="ctrl-row"><label>Spread</label><input type="range" min="-50" max="50" value="${s.spread}" oninput="shadows[${i}].spread=+this.value;update()"><span class="val">${s.spread}px</span></div>
+      <div class="ctrl-row"><label>Color</label><input type="color" value="${s.color}" oninput="shadows[${i}].color=this.value;update()"></div>
+      <div class="ctrl-row"><label>Inset</label><label class="toggle"><input type="checkbox" ${s.inset?'checked':''} oninput="shadows[${i}].inset=this.checked;update()"><span class="slider"></span></label></div>
+    </div>`).join('');
+  el.querySelectorAll('.ctrl-row').forEach(r=>{
+    const rng=r.querySelector('input[type=range]');
+    const v=r.querySelector('.val');
+    if(rng&&v){rng.addEventListener('input',()=>{const m=rng.getAttribute('oninput');if(v)v.textContent=rng.value+'px'})}
+  });
+}
+
+function update(){
+  const bw=$('bWidth').value, bs=$('bStyle').value, bc=$('bColor').value;
+  const rtl=$('rTL').value, rtr=$('rTR').value, rbl=$('rBL').value, rbr=$('rBR').value;
+  const ow=$('oWidth').value, os=$('oStyle').value, oc=$('oColor').value, oo=$('oOffset').value;
+
+  $('bWidthV').textContent=bw+'px';
+  $('rTLV').textContent=rtl+'px'; $('rTRV').textContent=rtr+'px';
+  $('rBLV').textContent=rbl+'px'; $('rBRV').textContent=rbr+'px';
+  $('oWidthV').textContent=ow+'px'; $('oOffsetV').textContent=oo+'px';
+
+  const border=`${bw}px ${bs} ${bc}`;
+  const radius=`${rtl}px ${rtr}px ${rbr}px ${rbl}px`;
+  const shadow=shadows.map(s=>`${s.inset?'inset ':''}${s.ox}px ${s.oy}px ${s.blur}px ${s.spread}px ${s.color}`).join(',\n    ');
+  const outline=ow>0?`${ow}px ${os} ${oc}`:'none';
+  const outlineOffset=oo>0?`${oo}px`:'0';
+
+  const preview=$('preview');
+  preview.style.border=border;
+  preview.style.borderRadius=radius;
+  preview.style.boxShadow=shadow.replace(/\n\s*/g,' ');
+  preview.style.outline=outline;
+  preview.style.outlineOffset=outlineOffset;
+
+  let css=`border: ${border};\nborder-radius: ${radius};\nbox-shadow:\n    ${shadow};`;
+  if(ow>0) css+=`\noutline: ${outline};\noutline-offset: ${outlineOffset};`;
+  $('codeOutput').textContent=css;
+}
+
+function copyCSS(){
+  navigator.clipboard.writeText($('codeOutput').textContent).then(()=>{
+    const b=$('copyBtn');b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1500);
+  });
+}
+
+const presets=[
+  {name:'Neumorphism',border:'1px solid #30363d',radius:'16px',shadow:'6px 6px 12px #0a0c10, -6px -6px 12px #1a1f27',outline:'none',outlineOffset:'0'},
+  {name:'Glassmorphism',border:'1px solid rgba(255,255,255,0.1)',radius:'16px',shadow:'0 8px 32px rgba(0,0,0,0.37)',outline:'none',outlineOffset:'0'},
+  {name:'Material',border:'none',radius:'4px',shadow:'0 2px 4px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.1)',outline:'none',outlineOffset:'0'},
+  {name:'Flat',border:'2px solid #30363d',radius:'0',shadow:'none',outline:'none',outlineOffset:'0'},
+  {name:'Soft Lift',border:'none',radius:'12px',shadow:'0 4px 24px rgba(0,0,0,0.15)',outline:'none',outlineOffset:'0'},
+  {name:'Hard Shadow',border:'3px solid #e6edf3',radius:'0',shadow:'6px 6px 0 #30363d',outline:'none',outlineOffset:'0'},
+  {name:'Glow',border:'2px solid #58a6ff',radius:'12px',shadow:'0 0 12px rgba(88,166,255,0.4), 0 0 24px rgba(88,166,255,0.2)',outline:'none',outlineOffset:'0'},
+  {name:'Inset',border:'1px solid #21262d',radius:'8px',shadow:'inset 2px 2px 5px #0a0c10, inset -2px -2px 5px #1a1f27',outline:'none',outlineOffset:'0'},
+  {name:'Rounded Pill',border:'2px solid #30363d',radius:'100px',shadow:'0 2px 8px rgba(0,0,0,0.2)',outline:'none',outlineOffset:'0'},
+  {name:'Double Frame',border:'4px double #e6edf3',radius:'4px',shadow:'0 0 0 2px #30363d, 0 4px 12px rgba(0,0,0,0.3)',outline:'none',outlineOffset:'0'}
+];
+
+function buildPresets(){
+  const g=$('presetsGrid');
+  g.innerHTML=presets.map((p,i)=>`<div class="preset-card" onclick="applyPreset(${i})"><div class="preview" style="border:${p.border};border-radius:${p.radius};box-shadow:${p.shadow}"></div><div class="name">${p.name}</div></div>`).join('');
+}
+
+function applyPreset(i){
+  const p=presets[i];
+  const preview=$('preview');
+  preview.style.cssText='width:200px;height:200px;background:#1e2530;transition:all .15s ease;';
+  preview.style.border=p.border;
+  preview.style.borderRadius=p.radius;
+  preview.style.boxShadow=p.shadow;
+  preview.style.outline=p.outline;
+  preview.style.outlineOffset=p.outlineOffset;
+
+  let css=`border: ${p.border};\nborder-radius: ${p.radius};\nbox-shadow: ${p.shadow};`;
+  if(p.outline!=='none') css+=`\noutline: ${p.outline};\noutline-offset: ${p.outlineOffset};`;
+  $('codeOutput').textContent=css;
+}
+
+// Bind all range/color/select inputs
+document.querySelectorAll('.controls input, .controls select').forEach(el=>{
+  el.addEventListener('input',update);
+  el.addEventListener('change',update);
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>q.parentElement.classList.toggle('open'));
+});
+
+renderShadows();
+buildPresets();
+update();
+</script>
+</body>
+</html>
